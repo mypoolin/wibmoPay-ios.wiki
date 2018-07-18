@@ -17,7 +17,7 @@ This is the documentation for integrating WibmoPay payment gateway on your iOS a
 #### Go to terminals and go to project path and type `pod Install`,By doing so wibmoPay SDK code is download to your project and you can invoke SDK methods as follow.
 ### Step 3.
 #### Create a struct like below in your project controller(controller - where you would like to start calling SDK methods)
-##### create struct xxx: MerchantTxnProtocol{} then, you would be asked to add Protocol methods and adding so your struct would look like as below.
+##### create struct xxxx : MerchantTxnProtocol{} then, you would be asked to add Protocol methods and adding so your struct would look like as below.
 
 struct MerchantDetails: MerchantTxnProtocol {
 
@@ -61,28 +61,31 @@ struct MerchantDetails: MerchantTxnProtocol {
 | `"callbackurl"`|String | Yes
 
 ### Step 5.
-#### Merchant Details are passed to SDK as below
+#### Merchant Details are passed to SDK as below.
 ```java
   let merchantDetails = MerchantDetails(merchantName: <YOUR-MERCHANT-ID>, merchantKey: <YOUR-MERCHANT-KEY>), merchantCallbackUrl: <YOUR-MERCHANT-CALLBACKURL>, merchantTxnAmount: <AMOUNT>, merchantMessage: <MESSAGE>, merchantTxnId: <UNIQUE-TRANSACTION-ID>, merchantPaymentOption: <PAYMENTOPTION>, payerName: <Name>, payerMobile: <MOBILE>, payerEmailId: <EMIAL ID>, buildEnv: <ENVINORMENT>).
 ```
 ### Example:
 ```java
-let merchantDetails = MerchantDetails(merchantName: "test-shobhit", merchantKey: "1f5abc6e46114094b7abdbbee19a5cb9", merchantCallbackUrl: "https://testpgupi.mypoolin.com/callback", merchantTxnAmount: "1", merchantMessage: "Test", merchantTxnId: merchantTxnId, merchantPaymentOption: "paytm,mobikwik,upi,cards", payerName: "Mypoolin", payerMobile: "9535436380", payerEmailId: "hemapanjakshram@gmail.com", buildEnv:.staging)
+let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc6e46114094b7abdbbee19a5cb9", merchantCallbackUrl: "https://testpgupi.mypoolin.com/callback", merchantTxnAmount: "1", merchantMessage: "Test", merchantTxnId: merchantTxnId, merchantPaymentOption: "paytm,mobikwik,upi,cards", payerName: "Mypoolin", payerMobile: "9900456789", payerEmailId: "mypoolin@gmail.com", buildEnv:.staging)
 ```
 #### Note:
-- buildEnv can be either .staging or .production depending on your choice.
--  when buildEnv is .staging : URL is https://testpgupi.mypoolin.com/callback and when buildEnv is .production:URL is https://pgupi.mypoolin.com/callback
-- PRODUCTION URL https://pgupi.mypoolin.com/callback
-- TEST/STAGING URL https://testpgupi.mypoolin.com/callback
-- CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] )
+- buildEnv can either be .staging or .production depending on your choice.
+- Based on the buildEnv, Base URL is set as below
+- PRODUCTION URL https://pgupi.mypoolin.com/callback.
+- TEST/STAGING URL https://testpgupi.mypoolin.com/callback.
+- CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com]).
 
 ### Step 6.
-#### Upadte merchant parameters like below and invoke transcation
+#### Upadte merchant parameters and invoke transaction call as shown below
 ```java
   WibmoPaySdk.sdkManager.merchantDetails = merchantDetails
   WibmoPaySdk.sdkManager.performTransactionFor(fromController: self, completionHandler: nil)
-```
 
+ performTransactionFor call will internally do the following:
+- check Internet(if not connected alert will be shown to connect)
+- Generates checkSum
+```
 ## Callback URL
 The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
 
@@ -101,6 +104,20 @@ The returning checksum is calculated by using `username|order_id|merchant_txn_id
 | `"commission"` |String| yes
 | `"channel"` |String| yes
 
+Response will be received to the controller where your initiated the SDK.
+
+## `Status` Code is as follow:
+| STATUS CODES| Status| Description|
+|:---|:---:|:---:|
+|COMPLETED| Success| Success
+|PENDING | |
+|ABORTED | |
+|FAILED  | |(for cases where there is error in creation)
+|RETRIED | | (for cases where same merchant_txn_id is passed)
+|DECLINED | |
+|SETTLED | |
+
+### Sample code for Response:
 
 
  
