@@ -68,16 +68,39 @@ struct MerchantDetails: MerchantTxnProtocol {
 ### Example:
 ```java
 let merchantDetails = MerchantDetails(merchantName: "test-shobhit", merchantKey: "1f5abc6e46114094b7abdbbee19a5cb9", merchantCallbackUrl: "https://testpgupi.mypoolin.com/callback", merchantTxnAmount: "1", merchantMessage: "Test", merchantTxnId: merchantTxnId, merchantPaymentOption: "paytm,mobikwik,upi,cards", payerName: "Mypoolin", payerMobile: "9535436380", payerEmailId: "hemapanjakshram@gmail.com", buildEnv:.staging)
-// buildEnv can be either .staging or .production depending on your choice.
-####  when buildEnv is .staging : URL is https://testpgupi.mypoolin.com/callback and when buildEnv is .production:URL is https://pgupi.mypoolin.com/callback
-// PRODUCTION URL https://pgupi.mypoolin.com/callback
-// TEST/STAGING URL https://testpgupi.mypoolin.com/callback
-// CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the 
-// buildEnv can be either .staging or .production depending on your choice.
+```
+#### Note:
+- buildEnv can be either .staging or .production depending on your choice.
+-  when buildEnv is .staging : URL is https://testpgupi.mypoolin.com/callback and when buildEnv is .production:URL is https://pgupi.mypoolin.com/callback
+- PRODUCTION URL https://pgupi.mypoolin.com/callback
+- TEST/STAGING URL https://testpgupi.mypoolin.com/callback
+- CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] )
+
+### Step 6.
+#### Upadte merchant parameters like below and invoke transcation
+```java
+  WibmoPaySdk.sdkManager.merchantDetails = merchantDetails
+  WibmoPaySdk.sdkManager.performTransactionFor(fromController: self, completionHandler: nil)
 ```
 
+## Callback URL
+The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
 
-### step 6.
+The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
+
+## Response
+| Response Parameters| Type | Mandatory |
+|:---|:---:|:---:|
+| `"merchant_name"` | String| yes
+| `"order_id"` |String| yes
+| `"merchant_txn_id"` |String| yes
+| `"status"` |String| yes
+| `"payment_mode"` |String| yes
+| `"checksum"` |String| yes
+| `"amount"` |String| yes
+| `"commission"` |String| yes
+| `"channel"` |String| yes
+
 
 
  
