@@ -1,5 +1,5 @@
 ### Introduction
-[![WibmoPay PG SDK (Wibmo Pay) ](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
+[![WibmoPay PG SDK (Wibmo Pay)](https://img.shields.io/badge/sdk-Wibmo%20Pay-brightgreen.svg?style=flat-square)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
 
 This is the documentation for integrating WibmoPay payment gateway on your iOS app.
 #### Features
@@ -134,5 +134,3 @@ We have added Completion Handler for receiving response and error from the SDK, 
             }
         }
 ```
- 
-
