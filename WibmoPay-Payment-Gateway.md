@@ -80,7 +80,13 @@ let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc
 #### Upadte merchant parameters and invoke transaction call as shown below
 ```java
   WibmoPaySdk.sdkManager.merchantDetails = merchantDetails
-  WibmoPaySdk.sdkManager.performTransactionFor(fromController: self, completionHandler: nil)
+  WibmoPaySdk.sdkManager.performTransactionFor(fromController: self) { (response, error) in
+            if let result = response {
+                print(result.status) // example printing status
+            } else if let error = error {
+                print(error.localizedDescription)
+            }
+        }
 ```
  `performTransactionFor` call will internally do the following:
 - check Internet(if not connected alert will be shown to connect)
@@ -117,8 +123,16 @@ Response will be received to the controller where your initiated the SDK.
 |DECLINED | |
 |SETTLED | |
 
-### Sample code for Response:
-
-
+### Sample code for Response Handling: 
+We have added Completion Handler for receiving response and error from the SDK, Once transaction is completed control comes back to app and Merchant Response and Error is received to `performTransactionFor` method as shown below and Response and error can be handled accordingly,Below is the sample code:
+```java
+ WibmoPaySdk.sdkManager.performTransactionFor(fromController: self) { (response, error) in
+            if let result = response {
+                print(result.status) // example we are printing status here
+            } else if let error = error {
+                print(error.localizedDescription)
+            }
+        }
+```
  
 
