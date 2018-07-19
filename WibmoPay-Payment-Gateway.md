@@ -18,7 +18,7 @@ This is the documentation for integrating WibmoPay payment gateway on your iOS a
 ### Step 3.
 #### Create a struct like below in your project controller(controller - where you would like to start calling SDK methods)
 ##### create struct xxxx : MerchantTxnProtocol{} ,then you would be asked to add Protocol methods and adding so your struct would look like as below.
-
+```java
 struct MerchantDetails: MerchantTxnProtocol {
 
     var merchantName: String
@@ -41,10 +41,9 @@ struct MerchantDetails: MerchantTxnProtocol {
     
     var payerEmailId: String
     
-    var buildEnv: BuildEnvironment
-    
+    var buildEnv: BuildEnvironment  
 }
-
+```
 ### Step 4.
 ---
 ## Request Code [SWIFT]
