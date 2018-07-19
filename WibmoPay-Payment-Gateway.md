@@ -46,11 +46,12 @@ struct MerchantDetails: MerchantTxnProtocol {
 }
 
 ### Step 4.
-## Request Code [Swift]
-| Request Parameters| Type | Mandatory |Example
+---
+## Request Code [SWIFT]
+| Request Parameters| Type | Mandatory |
 |:---|:---:|:---:|
-| `"merchantName"`|String | Yes |
-| `"merchantAmount"`|String | Yes 
+| `"merchantName"`|String | Yes
+| `"merchantAmount"`|String | Yes
 | `"merchantTxnId"`|String | Yes
 | `"merchantKey"`|String | Yes
 | `"payerName"`|String | No
@@ -81,11 +82,11 @@ let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc
 ```java
   WibmoPaySdk.sdkManager.merchantDetails = merchantDetails
   WibmoPaySdk.sdkManager.performTransactionFor(fromController: self, completionHandler: nil)
-
- performTransactionFor call will internally do the following:
+```
+ `performTransactionFor` call will internally do the following:
 - check Internet(if not connected alert will be shown to connect)
 - Generates checkSum
-```
+
 ## Callback URL
 The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
 
