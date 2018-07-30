@@ -70,13 +70,16 @@ struct MerchantDetails: MerchantTxnProtocol {
 let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc6e46114094b7abdbbee19a5cb9", merchantCallbackUrl: "https://testpgupi.mypoolin.com/callback", merchantTxnAmount: "1", merchantMessage: "Test", merchantTxnId: merchantTxnId, merchantPaymentOption: "paytm,mobikwik,upi,cards", payerName: "Mypoolin", payerMobile: "9900456789", payerEmailId: "mypoolin@gmail.com", buildEnv:.staging)
 ```
 #### Note:
-- `buildEnv` can either be .staging or .production depending on your choice, based on the buildEnv base URL is set accordingly.
+- `buildEnv` can either be .staging or .production depending on your choice, based on the `buildEnv` base URL is set accordingly.
 
 ## Callback URL
 The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
 
 The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
-
+- Example callback url can be as follow 
+- PRODUCTION callback URL `https://pgupi.mypoolin.com/callback`
+- TEST/STAGING URL `https://testpgupi.mypoolin.com/callback`
+- Merchant CUSTOM callback url should be - `https://<YOUR-DOMAIN-CALLBACK-URL>` (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com]).
 
 ### Step 6.
 #### Upadte merchant parameters and invoke transaction call as shown below
