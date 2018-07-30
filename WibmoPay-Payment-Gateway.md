@@ -70,7 +70,7 @@ struct MerchantDetails: MerchantTxnProtocol {
 let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc6e46114094b7abdbbee19a5cb9", merchantCallbackUrl: "https://testpgupi.mypoolin.com/callback", merchantTxnAmount: "1", merchantMessage: "Test", merchantTxnId: merchantTxnId, merchantPaymentOption: "paytm,mobikwik,upi,cards", payerName: "Mypoolin", payerMobile: "9900456789", payerEmailId: "mypoolin@gmail.com", buildEnv:.staging)
 ```
 #### Note:
-- buildEnv can either be .staging or .production depending on your choice, based on the buildEnv, Base URL is set accordingly.
+- `buildEnv` can either be .staging or .production depending on your choice, based on the buildEnv base URL is set accordingly.
 - Example callback url can be as follow 
 - PRODUCTION callback URL `https://pgupi.mypoolin.com/callback`
 - TEST/STAGING URL `https://testpgupi.mypoolin.com/callback`
