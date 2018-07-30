@@ -59,7 +59,7 @@ struct MerchantDetails: MerchantTxnProtocol {
 | `"payerEmailId"`|String | No
 | `"merchantPaymentOption"`|String | No
 | `"callbackurl"`|String | Yes
-
+---
 ### Step 5.
 #### Merchant Details are passed to SDK as below.
 ```java
