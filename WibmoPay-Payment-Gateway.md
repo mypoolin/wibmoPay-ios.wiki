@@ -141,4 +141,4 @@ Follow the below steps if any error/issues related to archiving
 - link to find the script:
 `http://ikennd.ac/blog/2015/02/stripping-unwanted-architectures-from-dynamic-libraries-in-xcode/`
 
-### sample WibmoPaydemo app is pushed to github with wibmoPay SDK integrated.
+#### sample `WibmoPaydemo` app is pushed to github with `wibmoPay` SDK integrated.
