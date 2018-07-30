@@ -12,7 +12,7 @@ This is the documentation for integrating WibmoPay payment gateway on your iOS a
 # Integration
 ## **WibmoPay PG Integration Steps in Swift-Xcode**
 ### Step 1. 
-#### Add this to your project **podfile** `pod wibmoPay`.Minimum deployment target for wibmoPay SDK is `9.0` and swift version used is `4.1` and wibmoPay SDK version is `0.1.3`.
+#### Add this to your project **podfile** `pod wibmoPay`.Minimum deployment target version for wibmoPay SDK is `9.0` and swift version `4.1` and wibmoPay SDK version is `0.1.3`.
 ### Step 2. 
 #### Go to terminals and go to project path and type `pod Install`,By doing so wibmoPay SDK code is download to your project and you can invoke SDK methods as follow.
 ### Step 3.
@@ -89,8 +89,8 @@ let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc
         }
 ```
  `performTransactionFor` call will internally do the following:
-- check Internet(if not connected alert will be shown to connect)
-- Generates checkSum
+- check Internet(if not connected `Error` is thrown back to merchant app and merchant app can handle it accordingly).
+- Generates checkSum using the request parameter.
 
 ## Callback URL
 The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
@@ -124,13 +124,16 @@ Response will be received to the controller where your initiated the SDK.
 |SETTLED | |
 
 ### Sample code for Response Handling: 
-We have added Completion Handler for receiving response and error from the SDK, Once transaction is completed control comes back to app and Merchant Response and Error is received to `performTransactionFor` method as shown below and Response and error can be handled accordingly,Below is the sample code:
+We have added Completion Handler for receiving response and error from the SDK, Once transaction is completed control comes back to app and Merchant Response and Error is received to `performTransactionFor` method as shown below and Response and error can be handled by merchant accordingly, Below is the sample code to print the erorr and response:
 ```java
  WibmoPaySdk.sdkManager.performTransactionFor(fromController: self) { (response, error) in
             if let result = response {
-                print(result.status) // example we are printing status here
+                print(result.status) // example: we are printing status from the response.
             } else if let error = error {
                 print(error.localizedDescription)
             }
         }
 ```
+###step 7
+After Integration is completed! and when merchant app is going live to App store before that merchant has to execute the below script to remove the .a file of simulator slice which was generated and added in the SDK pod file.
+Update this very soon.
