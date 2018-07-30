@@ -110,7 +110,7 @@ The returning checksum is calculated by using `username|order_id|merchant_txn_id
 | `"commission"` |String| yes
 | `"channel"` |String| yes
 
-Response will be received to the controller where your initiated the SDK.
+Response will be received to the controller class where your initiated the SDK methods.
 
 ## `Status` Code is as follow:
 | STATUS CODES| Status| Description|
