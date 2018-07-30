@@ -74,7 +74,7 @@ let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc
 - Example callback url can be as follow 
 - PRODUCTION callback URL https://pgupi.mypoolin.com/callback.
 - TEST/STAGING URL https://testpgupi.mypoolin.com/callback.
-- Merchant CUSTOM callback url should be - https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] ).
+- Merchant CUSTOM callback url should be - `https://<YOUR-DOMAIN-CALLBACK-URL>` (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] ).
 
 ### Step 6.
 #### Upadte merchant parameters and invoke transaction call as shown below
