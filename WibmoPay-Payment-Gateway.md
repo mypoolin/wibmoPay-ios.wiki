@@ -76,6 +76,11 @@ let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc
 - TEST/STAGING URL `https://testpgupi.mypoolin.com/callback`
 - Merchant CUSTOM callback url should be - `https://<YOUR-DOMAIN-CALLBACK-URL>` (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com]).
 
+## Callback URL
+The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
+
+The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
+
 ### Step 6.
 #### Upadte merchant parameters and invoke transaction call as shown below
 ```java
@@ -91,11 +96,6 @@ let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc
  `performTransactionFor` call will internally do the following:
 - check Internet(if not connected `Error` is thrown back to merchant app and merchant app can handle it accordingly).
 - Generates checkSum using the request parameter.
-
-## Callback URL
-The merchants are required to submit a redirection url to report the completion of the order. You can share your desired redirection url with our team on email - [`admin@wibmopay.com`](mailto:admin@wibmopay.com) or [`help@wibmopay.com`](mailto:help@wibmopay.com) and we will configure it for you.
-
-The returning checksum is calculated by using `username|order_id|merchant_txn_id|status|secret` and then creating a hash with `sha512` algorithm.
 
 ## Response
 | Response Parameters| Type | Mandatory |
