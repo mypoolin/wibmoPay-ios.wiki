@@ -135,7 +135,7 @@ We have added Completion Handler for receiving response and error from the SDK, 
         }
 ```
 ### Note.
-Follow the below steps if merchant facing any issues related to archiving
+Follow the below steps if merchant facing any issues related to archiving(app before sending to app store)
 -  Disable the bitcode to No
 -  Go to root project and go to `Build Phase` and click on `+` symbol and select `New Run Script Phase` and the copy paste the below script inside `run script` and then release the app to app store.
 
