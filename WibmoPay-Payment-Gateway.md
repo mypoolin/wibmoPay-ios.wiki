@@ -138,6 +138,8 @@ We have added Completion Handler for receiving response and error from the SDK, 
 After Integration is completed! and when merchant app is going live to App store before that merchant has to execute the below script to remove the .a file of simulator slice which was generated and added in the SDK pod file.
 - Steps to run the script:
  Go to root project and go to `Build Phase` and click on `+` symbol and select `New Run Script Phase` and the copy paste the below script inside `run script` and then release the app to app store.
+
+```java
 ---
 APP_PATH="${TARGET_BUILD_DIR}/${WRAPPER_NAME}"
 
@@ -167,4 +169,5 @@ do
     mv "$FRAMEWORK_EXECUTABLE_PATH-merged" "$FRAMEWORK_EXECUTABLE_PATH"
 
 done
+```java
 ----
