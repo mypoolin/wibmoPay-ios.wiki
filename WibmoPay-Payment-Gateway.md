@@ -17,7 +17,7 @@ Add this to your project **podfile** `pod wibmoPay`.Minimum deployment target ve
 Go to terminals and go to project path and type `pod install`,By doing so wibmoPay SDK code is download to your project and you can invoke SDK methods as follow.
 ### Step 3.
 Added the `import WibmoPay`, Create a struct like below in your project controller(controller - where you would like to start calling SDK methods).
-##### create struct xxxx : MerchantTxnProtocol{} ,then you would be asked to add Protocol methods and adding so your struct would look like as below.
+create struct xxxx : MerchantTxnProtocol{} ,then you would be asked to add Protocol methods and adding so your struct would look like as below.
 ```java
 struct MerchantDetails: MerchantTxnProtocol {
 
