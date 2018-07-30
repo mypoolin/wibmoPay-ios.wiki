@@ -70,11 +70,9 @@ struct MerchantDetails: MerchantTxnProtocol {
 let merchantDetails = MerchantDetails(merchantName: "test", merchantKey: "1f5abc6e46114094b7abdbbee19a5cb9", merchantCallbackUrl: "https://testpgupi.mypoolin.com/callback", merchantTxnAmount: "1", merchantMessage: "Test", merchantTxnId: merchantTxnId, merchantPaymentOption: "paytm,mobikwik,upi,cards", payerName: "Mypoolin", payerMobile: "9900456789", payerEmailId: "mypoolin@gmail.com", buildEnv:.staging)
 ```
 #### Note:
-- buildEnv can either be .staging or .production depending on your choice.
-- Based on the buildEnv, Base URL is set as below
-- PRODUCTION URL https://pgupi.mypoolin.com/callback.
-- TEST/STAGING URL https://testpgupi.mypoolin.com/callback.
-- CUSTOM https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com]).
+- buildEnv can either be .staging or .production depending on your choice.Based on the buildEnv, Base URL is set accordingly.
+- Example callback url can be as PRODUCTION Callback URL https://pgupi.mypoolin.com/callback,TEST/STAGING URL https://testpgupi.mypoolin.com/callback.
+- Merchant CUSTOM call back url should be - https://<YOUR-DOMAIN-CALLBACK-URL> (NOTE: if setting then it Should be notified to the integration/Business team [help@wibmopay.com] ).
 
 ### Step 6.
 #### Upadte merchant parameters and invoke transaction call as shown below
