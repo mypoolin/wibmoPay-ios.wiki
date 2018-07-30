@@ -140,3 +140,5 @@ Follow the below steps if any error/issues related to archiving
 -  Go to root project and go to `Build Phase` and click on `+` symbol and select `New Run Script Phase` and the copy paste the below script inside `run script` before releasing the app to app store.
 - link to find the script:
 `http://ikennd.ac/blog/2015/02/stripping-unwanted-architectures-from-dynamic-libraries-in-xcode/`
+
+### sample WibmoPaydemo app is pushed to github with wibmoPay SDK integrated.
