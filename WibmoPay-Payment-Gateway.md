@@ -1,5 +1,5 @@
 ### Introduction
-[![WibmoPay PG SDK (Wibmo Pay)](https://img.shields.io/badge/pod-wibmoPay%20--%200.1.8-green.svg)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
+[![WibmoPay PG SDK (Wibmo Pay)](https://img.shields.io/badge/pod-wibmoPay%20--%200.1.9-green.svg)](https://github.com/mypoolin/mypoolin-sdk/wiki/Mypoolin-Payment-Gateway)
 
 This is the documentation for integrating WibmoPay payment gateway on your iOS app.
 #### Features
@@ -12,7 +12,7 @@ This is the documentation for integrating WibmoPay payment gateway on your iOS a
 # Integration
 ## **WibmoPay PG Integration Steps in Swift-Xcode**
 ### Step 1. 
-Add this to your project **podfile** `pod wibmoPay`.Minimum deployment target version for wibmoPay SDK is `9.0` and swift version `4.1` and wibmoPay SDK version is `0.1.8`.
+Add this to your project **podfile** `pod wibmoPay`.Minimum deployment target version for wibmoPay SDK is `9.0` and swift version `4.1` and wibmoPay SDK version is `0.1.9`.
 ### Step 2. 
 Go to terminals and go to project path and type `pod install`,By doing so wibmoPay SDK code is download to your project and you can invoke SDK methods as follow.
 ### Step 3.
